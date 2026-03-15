@@ -9,17 +9,15 @@
             <pages>
                 <Page
                     title="{i18n>appTitle}">
+                    <headerContent>
+                        <Button icon="sap-icon://action"
+                                text="{i18n>helloDialogButton}"
+                                press=".onOpenDialogHeader"
+                                class="sapUiSmallMarginEnd" />
+                    </headerContent>
                     <content>
-                        <Panel headerText="{i18n>panelHeaderText}" class="sapUiResponsiveMargin" width="auto">
-                            <content>
-                                <Button text="{i18n>showHelloButtonText}" press=".onShowHello" class="sapUiSmallMarginEnd" />
-                                <Input
-                                    value="{/recipient/name}"
-                                    valueLiveUpdate="true"
-                                    width="60%"/>
-                                <Text text="Hello {/recipient/name}" class="sapUiSmallMargin boldElements" />
-                            </content>
-                        </Panel>
+                        <mvc:XMLView viewName="logaligroup.invoices.view.HelloPanel" />
+                        <mvc:XMLView viewName="logaligroup.invoices.view.InvoicesList" />
                     </content>
                 </Page>
             </pages>
