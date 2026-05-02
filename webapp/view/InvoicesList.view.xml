@@ -33,7 +33,9 @@
                                 }
                             }"
                             numberUnit="{currency>/usd}"
-                            numberState="{= ${northwind>ExtendedPrice} > 50 ? 'Success' : 'Error'}" >
+                            numberState="{= ${northwind>ExtendedPrice} > 50 ? 'Success' : 'Error'}"
+                            type="Navigation"
+                            press=".navigateToDetails" >
                 <firstStatus>
                     <ObjectStatus text="{ path: 'northwind>Status',
                                           formatter: '.formatter.invoiceStatus' }"></ObjectStatus>

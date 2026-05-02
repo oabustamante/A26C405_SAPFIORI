@@ -19,17 +19,22 @@ sap.ui.define([
         init : function () {
             // call the init function of the parent
             UIComponent.prototype.init.apply(this, arguments);
+            
             // set data model on the view
             this.setModel(Models.createRecipient());
+            
             // set i18n model on the view
-            var i18nModel = new ResourceModel({
+            /* var i18nModel = new ResourceModel({
                 bundleName: "logaligroup.invoices.i18n.i18n"
             });
-            this.setModel(i18nModel, "i18n");
+            this.setModel(i18nModel, "i18n"); */
 
             // getRootControl - Devuelve la instancia del controller,
             // a su vez, contiene la instancia de la vista
             this._helloDialog = new HelloDialog(this.getRootControl());
+
+            // create the views based on the url/hash
+            this.getRouter().initialize();
         },
 
         exit: function () {

@@ -5,22 +5,6 @@
     displayBlock="true"
 >
     <Shell>
-        <App>
-            <pages>
-                <Page
-                    title="{i18n>appTitle}">
-                    <headerContent>
-                        <Button icon="sap-icon://action"
-                                text="{i18n>helloDialogButton}"
-                                press=".onOpenDialogHeader"
-                                class="sapUiSmallMarginEnd" />
-                    </headerContent>
-                    <content>
-                        <mvc:XMLView viewName="logaligroup.invoices.view.HelloPanel" />
-                        <mvc:XMLView viewName="logaligroup.invoices.view.InvoicesList" />
-                    </content>
-                </Page>
-            </pages>
-        </App>
+        <App id="app" />
     </Shell>
 </mvc:View>

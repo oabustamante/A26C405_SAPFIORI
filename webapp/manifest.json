@@ -93,14 +93,23 @@
           "name": "RouteMainView",
           "pattern": ":?query:",
           "target": [
-            "TargetMainView"
+            "TargetOverview"
           ]
+        },
+        {
+          "name": "Details",
+          "pattern": "details/{invoicePath}",
+          "target": "Details"
         }
       ],
       "targets": {
-        "TargetMainView": {
-          "id": "MainView",
-          "name": "MainView"
+        "TargetOverview": {
+          "id": "Overview",
+          "name": "Overview"
+        },
+        "Details": {
+          "id": "Details",
+          "name": "Details"
         }
       }
     },

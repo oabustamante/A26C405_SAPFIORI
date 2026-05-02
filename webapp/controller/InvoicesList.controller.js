@@ -16,7 +16,7 @@ sap.ui.define([
 (Controller, JSONModel, InvoicesFormatter, Filter, FilterOperator) => {
     "use strict";
 
-    return Controller.extend("logaligroup.invoices.controller.Invoices:List", {
+    return Controller.extend("logaligroup.invoices.controller.InvoicesList", {
         formatter: InvoicesFormatter,
 
         onInit: function () {
@@ -37,6 +37,14 @@ sap.ui.define([
             const oList = this.getView().byId("invoiceList");
             const oBinding = oList.getBinding("items");
             oBinding.filter(aFilter);
+        },
+
+        navigateToDetails: function (oEvent) {
+            const oItem = oEvent.getSource();
+            const oRouter = sap.ui.core.UIComponent.getRouterFor(this);
+            oRouter.navTo("Details", {
+                invoicePath: window.encodeURIComponent(oItem.getBindingContext("northwind").getPath().substr(1))
+            });
         }
     });
 });
